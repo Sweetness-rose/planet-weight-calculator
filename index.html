@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity-Calculator</title>
+    <link rel="shortcut icon" href="grafav.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="gravity.css">
+    <script
+    src="https://kit.fontawesome.com/b87b03660d.js"
+    crossorigin="anonymous">
+    </script>
+</head>
+<body>
+    <div class="star"></div>
+    <div class="moon"></div>
+    <div class="starRotate"></div>
+    <h1>Explore the Weight of Objects on Other Worlds</h1>
+    <main>
+        <div class="first">
+            <input type="text" id="massInput" placeholder="Enter mass (kg)">
+            <select name="Planets" id="planetOptions">
+              <option value="planets">~~ Select Planet ~~</option>  
+              <option value="earth">Earth</option>  
+              <option value="venus">Venus</option>  
+              <option value="mercury">Mercury</option>  
+              <option value="jupiter">Jupiter</option>  
+              <option value="mars">Mars</option>  
+              <option value="pluto">Pluto</option>  
+              <option value="saturn">Saturn</option>  
+              <option value="uranus">Uranus</option>  
+              <option value="neptune">Neptune</option>  
+              <option value="moon">Moon</option>  
+              <option value="sun">Sun</option>  
+            </select>
+            <button onclick="calWeight()">Calculate Weight</button>
+        </div>
+        <div class="second">
+          <div class="resultOutput">
+            <p>The object weight of <span id="planetMass">-----</span> on<span id="planetText">------</span> is</p>
+            <h4>Weight: <span id="result"></span></h4>
+          </div>
+          <div class="image" id="image"></div>
+        </div>
+    </main>
+</body>
+</html>
+<script>
+
+let inputElement = document.getElementById('massInput')
+let spanTag = document.getElementById('planetText')
+let spanTag2 = document.getElementById('planetMass')
+let h2Tag = document.getElementById('result')
+let imageDiv = document.getElementById('image')
+let selectTag = document.getElementById('planetOptions')
+
+let planetsArr = ['earth', 'venus', 'mercury', 'jupiter', 'mars', 'pluto', 'saturn', 'uranus', 'neptune', 'moon', 'sun']
+
+let planetsImages = ['earth.png', 'venus.png', 'mercury.png', 'jupiter.png', 'mars.png', 'pluto.png', 'saturn.png', 'uranus.png', 'neptune.png', 'moon1.png', 'sun.png']
+
+let gravity = [9.8, 8.9, 3.7, 24.8, 3.7, 0.62, 10.4, 8.7, 11.2, 1.6, 274]
+
+imageDiv.style.backgroundImage = `url(moon2.png)`
+
+
+function calWeight() {
+  h2Tag.innerHTML = ''
+  spanTag2.innerHTML = ''
+  spanTag.innerHTML = ''
+  let userValue = inputElement.value.trim()
+  let selectedValue = selectTag.value
+  
+  if (userValue === '') {
+    imageDiv.style.backgroundImage = `url(moon2.png)`
+    alert('Input an object value')
+
+  } else if (isNaN(userValue)) {
+    imageDiv.style.backgroundImage = `url(moon2.png)`
+    alert('Input must be a number')
+
+  } else if (userValue < 0) {
+    imageDiv.style.backgroundImage = `url(moon2.png)`
+    alert('Negative values are not allowed')
+
+  } else if (!planetsArr.includes(selectedValue)) {
+    imageDiv.style.backgroundImage = `url(moon2.png)`
+    alert('Please select an option')
+
+  }  else if (selectedValue === planetsArr[0]) {
+    let weight = +userValue * gravity[0]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[0]})`
+
+  } else if (selectedValue === planetsArr[1]) {
+    let weight = +userValue * gravity[1]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[1]})`
+
+  } else if (selectedValue === planetsArr[2]) {
+    let weight = +userValue * gravity[2]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[2]})`
+    
+  } else if (selectedValue === planetsArr[3]) {
+    let weight = +userValue * gravity[3]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[3]})`
+    
+  } else if (selectedValue === planetsArr[4]) {
+    let weight = +userValue * gravity[4]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[4]})`
+    
+  } else if (selectedValue === planetsArr[5]) {
+    let weight = +userValue * gravity[5]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[5]})`
+    
+  } else if (selectedValue === planetsArr[6]) {
+    let weight = +userValue * gravity[6]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[6]})`
+    
+  } else if (selectedValue === planetsArr[7]) {
+    let weight = +userValue * gravity[7]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[7]})`
+    
+  } else if (selectedValue === planetsArr[8]) {
+    let weight = +userValue * gravity[8]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[8]})`
+    
+  } else if (selectedValue === planetsArr[9]) {
+    let weight = +userValue * gravity[9]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[9]})`
+    
+  } else {
+    let weight = +userValue * gravity[10]
+    let roundedNumber = parseFloat(weight.toFixed(2))
+    spanTag2.innerHTML = ` ${userValue}kg `
+    spanTag.innerHTML = ` ${selectedValue} `
+    h2Tag.innerHTML = `${roundedNumber}N`
+    imageDiv.style.backgroundImage = `url(${planetsImages[10]})`
+    
+  }
+  
+
+}
+
+
+const starImages = ['star1.png','star2.png','star3.png'];
+
+function createStar() {
+  const container = document.querySelector('.star');
+  const stars = document.createElement('div');
+  stars.classList.add('stars');
+  stars.style.backgroundImage = `url(${starImages[Math.floor(Math.random() * starImages.length)]})`;
+  stars.style.left = Math.random() * 100 + "vw";
+  const size = Math.random() * 15 + 10;
+  stars.style.width = size + "px";
+  stars.style.height = size + "px";
+  const speed = Math.random() * 5 + 5;
+  stars.style.animationDuration = speed + "s";
+  stars.style.animationDelay = Math.random() * 5 + "s";
+  container.appendChild(stars);
+  setTimeout(() => stars.remove(), speed*1000);
+}
+setInterval(createStar, 300);
+
+const moonImages = ['moon1.png','moon2.png'];
+
+function createMoon() {
+  const container = document.querySelector('.moon');
+  const moons = document.createElement('div');
+  moons.classList.add('moons');
+  moons.style.backgroundImage = `url(${moonImages[Math.floor(Math.random() * moonImages.length)]})`;
+  moons.style.left = Math.random() * 100 + "vw";
+  const size = Math.random() * 25 + 15;
+  moons.style.width = size + "px";
+  moons.style.height = size + "px";
+  const speed = Math.random() * 6 + 6;
+  moons.style.animationDuration = speed + "s";
+  moons.style.animationDelay = Math.random() * 5 + "s";
+  container.appendChild(moons);
+  setTimeout(() => moons.remove(), speed*1000);
+}
+setInterval(createMoon, 1500);
+
+</script>
